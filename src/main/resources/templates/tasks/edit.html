@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Task</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/tasks">Task Manager</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="mb-4">Edit Task</h1>
+
+    <div class="card" th:if="${task != null}">
+        <div class="card-body">
+            <form th:action="@{/tasks/{id}/edit(id=${task.id})}" method="post">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Task Name</label>
+                    <input type="text" class="form-control" id="name"
+                           name="name" th:value="${task.name}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="deadlineDate" class="form-label">Deadline Date</label>
+                    <input type="date" class="form-control" id="deadlineDate"
+                           name="deadlineDate" th:value="${task.deadlineDate}" required>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="completed"
+                           name="completed" value="true" th:checked="${task.completed}">
+                    <label class="form-check-label" for="completed">
+                        Mark as completed
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a th:href="@{/tasks/{id}(id=${task.id})}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+
+    <div class="alert alert-warning" th:if="${task == null}">
+        Task not found!
+        <a href="/tasks" class="btn btn-primary">Go to Task List</a>
+    </div>
+</div>
+</body>
+</html>

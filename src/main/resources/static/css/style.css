@@ -1,0 +1,44 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1;
+}
+
+.task-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.badge-completed {
+    background-color: #28a745;
+}
+
+.badge-pending {
+    background-color: #ffc107;
+}
+
+.btn-action {
+    margin-right: 5px;
+}
+
+footer {
+    margin-top: auto;
+}
+
+.task-title {
+    color: #333;
+    font-weight: 600;
+}
+
+.deadline-text {
+    color: #666;
+    font-size: 0.9rem;
+}
